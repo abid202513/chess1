@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>2D Chess Game</title>
+    <link rel="stylesheet" href="index.css" />
+  </head>
+  <body>
+    <div
+      style="
+        display: flex;
+        flex-direction: row;
+        gap: 32px;
+        align-items: flex-start;
+      "
+    >
+      <div style="position: relative; width: 480px; height: 480px">
+        <canvas
+          id="chessBoard"
+          width="480"
+          height="480"
+          style="display: block"
+        ></canvas>
+      </div>
+      <div style="min-width: 160px">
+        <div style="font-weight: bold; margin-bottom: 8px"></div>
+        <ol
+          id="moveList"
+          style="
+            font-family: monospace;
+            font-size: 15px;
+            padding-left: 20px;
+            min-height: 400px;
+          "
+        ></ol>
+      </div>
+    </div>
+    <div
+      style="
+        width: 480px;
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 12px;
+      "
+    >
+      <button
+        id="prevMoveBtn"
+        style="
+          padding: 8px 16px;
+          border-radius: 6px;
+          background: #fff;
+          border: 1px solid #888;
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+          cursor: pointer;
+        "
+      >
+        Previous Move
+      </button>
+      <button
+        id="nextMoveBtn"
+        style="
+          padding: 8px 16px;
+          border-radius: 6px;
+          background: #fff;
+          border: 1px solid #888;
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+          cursor: pointer;
+        "
+      >
+        Next Move
+      </button>
+      <button
+        id="resetBtn"
+        style="
+          padding: 8px 16px;
+          border-radius: 6px;
+          background: #fff;
+          border: 1px solid #c44;
+          color: #c44;
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+          cursor: pointer;
+        "
+      >
+        Reset
+      </button>
+      <button
+        id="saveBtn"
+        style="
+          padding: 8px 16px;
+          border-radius: 6px;
+          background: #fff;
+          border: 1px solid #3a7;
+          color: #273;
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+          cursor: pointer;
+        "
+      >
+        Save
+      </button>
+    </div>
+    <script src="chessEngine.js"></script>
+    <script src="main.js"></script>
+  </body>
+</html>

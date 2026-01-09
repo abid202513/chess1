@@ -1,0 +1,5 @@
+{
+  "id" : "4679a37d-29f8-4d8d-b97d-ecc756eaaa35",
+  "board" : [ [ "B_ROOK", null, "B_BISHOP", null, null, null, null, null ], [ "B_PAWN", "B_PAWN", "B_PAWN", null, "W_QUEEN", "B_KING", null, "B_PAWN" ], [ null, null, "W_KNIGHT", "B_PAWN", null, "B_PAWN", null, null ], [ null, null, null, null, null, null, "B_PAWN", null ], [ null, null, null, "B_KNIGHT", "W_PAWN", null, "W_PAWN", null ], [ null, null, null, null, null, null, null, null ], [ "W_PAWN", "W_PAWN", "W_PAWN", "W_PAWN", null, "W_PAWN", "W_PAWN", null ], [ "W_ROOK", "W_KNIGHT", "W_BISHOP", null, "W_KING", "W_BISHOP", null, "W_ROOK" ] ],
+  "turn" : "WHITE"
+}
