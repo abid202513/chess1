@@ -36,3 +36,4 @@ if (!(Test-Path $mvnCmd)) { Write-Error "mvn not found at $mvnCmd"; exit 1 }
 
 Write-Host "Starting backend using local Maven: $mvnCmd"
 & $mvnCmd spring-boot:run
+
