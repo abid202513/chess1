@@ -24,6 +24,14 @@
       </div>
       <div style="min-width: 160px">
         <div style="font-weight: bold; margin-bottom: 8px"></div>
+        <div id="gameControls" style="margin-bottom:8px; display:flex; gap:8px; align-items:center;">
+          <input id="gameLinkInput" readonly placeholder="No game yet" style="padding:6px; width:240px; font-family: monospace;" />
+          <button id="copyLinkBtn" style="padding:6px 10px;" disabled>Copy</button>
+          <button id="openLinkBtn" style="padding:6px 10px;" disabled>Open</button>
+          <input id="joinInput" placeholder="join by id" style="padding:6px; width:120px" />
+          <button id="joinBtn" style="padding:6px 10px;">Join</button>
+        </div>
+        <div id="gameControlsHelp" style="font-size:12px;color:#666;margin-bottom:6px">Share the link or paste a game id and press Join.</div>
         <ol
           id="moveList"
           style="
@@ -100,6 +108,9 @@
       </button>
     </div>
     <script src="chessEngine.js"></script>
+    <!-- SockJS + STOMP for realtime updates -->
+    <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
     <script src="main.js"></script>
   </body>
 </html>

@@ -13,6 +13,7 @@ com\example\chess\util\PieceFactory.class
 com\example\chess\model\Move.class
 com\example\chess\model\Position.class
 com\example\chess\move\FullMoveGenerator$1.class
+com\example\chess\config\WebSocketConfig.class
 com\example\chess\model\Color.class
 com\example\chess\model\Game.class
 com\example\chess\move\SimpleMoveGenerator.class

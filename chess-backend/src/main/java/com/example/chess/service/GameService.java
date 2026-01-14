@@ -7,6 +7,7 @@ import com.example.chess.move.MoveGenerator;
 import com.example.chess.move.SimpleMoveGenerator;
 import com.example.chess.util.PieceFactory;
 import org.springframework.stereotype.Service;
+import org.springframework.messaging.simp.SimpMessagingTemplate;
 
 import java.util.Map;
 import java.util.UUID;
@@ -22,6 +23,11 @@ public class GameService {
 
     private final Map<String, Game> games = new ConcurrentHashMap<>();
     private final MoveGenerator generator = new com.example.chess.move.FullMoveGenerator();
+    private final SimpMessagingTemplate messaging;
+
+    public GameService(SimpMessagingTemplate messaging) {
+        this.messaging = messaging;
+    }
 
     public String createNewGame() {
         String id = UUID.randomUUID().toString();
@@ -90,6 +96,15 @@ public class GameService {
         g.setLastMove(m);
         g.addMove(m);
         g.setTurn(g.getTurn() == Color.WHITE ? Color.BLACK : Color.WHITE);
+
+        // publish updated game state to subscribed websocket clients
+        try {
+            com.example.chess.dto.GameStateResponse resp = GameStateResponse.fromGame(g);
+            messaging.convertAndSend("/topic/game." + id, resp);
+        } catch (Exception ex) {
+            ex.printStackTrace();
+        }
+
         return GameStateResponse.fromGame(g);
     }
 

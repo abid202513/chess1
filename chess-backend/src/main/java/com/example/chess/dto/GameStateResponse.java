@@ -7,6 +7,9 @@ public class GameStateResponse {
     private String[][] board;
     private Color turn;
     private MoveDto[] moves;
+    private boolean inCheck;
+    private boolean checkmate;
+    private Color winner;
 
     public static GameStateResponse fromGame(com.example.chess.model.Game g) {
         GameStateResponse r = new GameStateResponse();
@@ -22,7 +25,12 @@ public class GameStateResponse {
             com.example.chess.util.PieceFactory.setupInitial(temp);
             com.example.chess.move.FullMoveGenerator gen = new com.example.chess.move.FullMoveGenerator();
             com.example.chess.model.Move prevMove = null;
+            boolean lastInCheck = false;
+            boolean lastCheckmate = false;
+            com.example.chess.model.Color lastMoverColor = null;
             for (com.example.chess.model.Move m : g.getMoves()) {
+                boolean thisInCheck = false;
+                boolean thisCheckmate = false;
                 com.example.chess.model.Position from = m.getFrom();
                 com.example.chess.model.Position to = m.getTo();
                 com.example.chess.model.Piece mover = temp.getPiece(from);
@@ -203,7 +211,15 @@ public class GameStateResponse {
                                         }
                                     }
                                 }
-                                if (hasEscape) san += "+"; else san += "#";
+                                if (hasEscape) {
+                                    san += "+";
+                                    thisInCheck = true;
+                                    thisCheckmate = false;
+                                } else {
+                                    san += "#";
+                                    thisInCheck = false;
+                                    thisCheckmate = true;
+                                }
                             }
                         }
                 }
@@ -212,8 +228,17 @@ public class GameStateResponse {
                 dto.setSan(san);
                 out.add(dto);
                 prevMove = m;
+                // record the mover color for this move (used to compute winner/check state)
+                if (mover != null) lastMoverColor = mover.getColor();
+                // store the check/checkmate flags for the most recent move
+                lastInCheck = thisInCheck;
+                lastCheckmate = thisCheckmate;
             }
             r.moves = out.toArray(new MoveDto[0]);
+            // after processing moves, set check/checkmate/winner based on the last move
+            r.inCheck = lastInCheck;
+            r.checkmate = lastCheckmate;
+            r.winner = lastCheckmate ? lastMoverColor : null;
         }
         return r;
     }
@@ -227,4 +252,7 @@ public class GameStateResponse {
     public String getId() { return id; }
     public String[][] getBoard() { return board; }
     public Color getTurn() { return turn; }
+    public boolean isInCheck() { return inCheck; }
+    public boolean isCheckmate() { return checkmate; }
+    public Color getWinner() { return winner; }
 }
